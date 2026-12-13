@@ -17,9 +17,8 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
+  /* A direct paragraph color overrides this inherited value; that's inheritance, not specificity or source order. */
 }
-
-h1 { font-size: 2rem; }
 
 header {
   background: var(--brand);
@@ -34,15 +33,12 @@ main {
 }
 
 .notice {
-  width: 300px;
   background: var(--surface);
-  border: 2px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
-  margin: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
-
-.notice > h2 { margin-top: 0; }
 
 .tag {
   background: var(--brand-soft);
@@ -56,54 +52,14 @@ footer {
   padding: 16px;
 }
 
-nav {
-  background: var(--brand);
-  padding: 10px 24px;
-}
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li { display: inline-block; margin-right: 16px; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
 
-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-nav li {
-  display: inline-block;
-  margin-right: 16px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-nav a:hover {
-  text-decoration: underline;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  background: var(--surface);
-}
-
-th, td {
-  border: 1px solid var(--border);
-  padding: 8px;
-  text-align: left;
-}
-
-th {
-  background: var(--brand-soft);
-}
-
-li:nth-child(even) {
-  background: #f4f7fa;
-}
+table { border-collapse: collapse; width: 100%; background: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+th { background: var(--brand-soft); }
 
 input, select, textarea {
   width: 100%;
@@ -112,10 +68,7 @@ input, select, textarea {
   border-radius: 4px;
   font: inherit;
 }
-
-input:focus, select:focus, textarea:focus {
-  outline: 3px solid var(--brand);
-}
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--brand); }
 
 button {
   background: var(--brand);
@@ -126,11 +79,4 @@ button {
   font: inherit;
   cursor: pointer;
 }
-
-button:hover {
-  background: #163b69;
-}
-
-p { color: black; }
-.notice p { color: navy; }
-p { color: gray; }
+button:hover { background: #163b69; }
